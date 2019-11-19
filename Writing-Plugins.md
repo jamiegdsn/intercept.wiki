@@ -37,6 +37,30 @@ Intercept will try to load `myInterceptPlugin.dll` (in 32bit Arma) or `myInterce
 - This could be any folder that was given in `-mod` or `-serverMod` startup parameters
 - Note: This also includes Steam Workshop folders!
 
+### Loading and unloading Plugins dynamically
+
+We can also load/unload Plugins without needing to restart Arma. This is very useful for development.
+
+If exists, remove the `Intercept` class from your PBO's `config.cpp`. Then we can load/unload the Plugin via SQF by calling `load_extension` and `unload_extension` functions from the Intercept host. For example:
+
+```sqf
+// init.sqf
+
+pluginName = "myInterceptPlugin"; // Name of Plugin/extension
+
+player addAction ["Load plugin", {
+    "intercept" callExtension ("load_extension:" + pluginName);
+}];
+
+
+player addAction ["Unload plugin", {
+    "intercept" callExtension ("unload_extension:" + pluginName);
+}];
+```
+
+Note that any running mission will need to be restarted for changes to take full effect.
+
+
 ### Events
 
 By default intercept supports certain events such as: `preStart`, `preInit` and `postInit`. These functions can be implemented by each plugin and all of them will be called.
